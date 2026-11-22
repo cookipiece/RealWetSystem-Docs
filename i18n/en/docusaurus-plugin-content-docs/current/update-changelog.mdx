@@ -31,6 +31,79 @@ This page lists the main changes in each version of <ProductName />, newest firs
 - The menu files made for each avatar are in `Assets/CookiTools/Generated/RealWet`, outside the package folder, so overwriting the package doesn't delete them.
 - Updating doesn't need purchase activation. However, uploads from a PC that is not activated leave the effects out, so please complete [purchase activation](./license-activation.mdx) on the PC you upload from.
 
+## 1.2.0 — Deeper soaked areas, gloss on dark clothes, Poiyomi 11.0.50 {/* #120 */}
+
+If you use 1.1.x, import the new package over it. Your saved settings and the positions of your wet start points and protection regions do not change, and the in-game menu items, their parameter names and their sync bits stay the same too. From the preview and your next upload, the wet look changes as described under **Wet look** below.
+
+:::note[The first preview or upload after updating takes long]
+This version changes the shader code that draws the wet look, so <ProductName /> makes the wet shaders again once and Unity compiles them again. Even if the progress display doesn't move, please don't close Unity while it is using the CPU. From the second time on it is back to normal.
+:::
+
+### Wet look
+
+This changes on outfits with **Even Wet Look for Every Outfit (New Look)** on (the default). Outfits with the new look off look the same as before.
+
+- On clothes wet with sweat, the more you sweat, the deeper and more soaked the middle of the wet area looks, while the lightly wet area around it stays light. No edge line appears between the two, and up to about 40% sweat nothing changes.
+- Soaked clothes now have the same depth whatever made them wet (sweat, the in-game **Whole Area**, or RealRain's rain). So clothes soaked by **Whole Area** or by rain get a little deeper than before. Less wet areas are the same as before.
+- When clothes wet with sweat get soaked by RealRain's rain, the areas that were wet with sweat turn the same color as the areas wet only with rain. In 1.1.x, with sweat below 100%, those areas stayed lighter in the shape of the sweat.
+- Reduced the wet gloss that spread wide like a white sheet over broad curved surfaces of dark clothes. On dark clothes, the gloss streaks along the folds are fainter too. The gloss on white and bright clothes is unchanged.
+- When the in-game **Wet See-Through Mode** is set to **Force See-Through When Wet**, lilToon outfits now also show through only where they touch the body, like Poiyomi outfits. In 1.1.x, lilToon outfits showed through over the whole wet area, even where the cloth floats away from the body. How much a slot shows through from its own settings stays the same, and protection regions still block see-through as before. [Wet See-Through Mode](./usage/in-game-menu.mdx#see-through)
+
+### Poiyomi 11.0.46, 11.0.48 and 11.0.50
+
+- Outfits that use Poiyomi 11.0.46, 11.0.48 or 11.0.50 now get wet. In 1.1.x, Poiyomi parts on these versions were built dry with the notice that the Poiyomi version **has not been verified yet**.
+- Materials you locked yourself on these versions get wet too. From Poiyomi 11.0.46 the locked shader is created in an `OptimizedShaders` folder next to the material; 1.1.x didn't recognize these shaders and left those outfits dry.
+- Following the shadow handling that changed in Poiyomi 11.0.48, wet thin clothes now cast shadows the way their original materials do.
+- Added 11.0.46, 11.0.48 and 11.0.50 to the tested Poiyomi versions. [Compatibility](./compatibility.mdx#shaders)
+
+### With RealRain
+
+This section applies when you use the RealRain version made for <ProductName /> 1.2.0.
+
+- When you press Play with an avatar whose rain shaders aren't prepared yet, <ProductName /> holds Play for a moment, prepares the rain shaders and then plays with the rain on. In 1.1.x, the rain was off in that Play and showed from the next Play. This preparation happens only the first time for each avatar, and Unity may not respond while it runs.
+- The shader pre-compile before Play now compiles the rain shaders that Play actually uses. Hitches from compiling rain shaders after Play has started happen less often.
+- With Unity's default setting that reloads the scene when you enter Play (**Enter Play Mode Options** off in **Project Settings > Editor**, or **Reload Scene** on), rain now shows on clothes during Play too.
+
+### lilToon see-through outfits
+
+- Fixed the first Undo (Ctrl+Z) after previewing or building a see-through slot of a lilToon outfit doing nothing.
+- The shader pre-compile before Play now compiles lilToon's see-through slots in the transparent family that Play actually uses. Hitches from compiling shaders after Play has started happen less often.
+
+### Number fields in the preview
+
+- Fixed the number fields of **Preview Wetness** (outfit and part Inspectors) and **Preview sweat (%)** (Wet / Protection Region Editor) ignoring a number typed right after you dragged the slider, clicked the name or pressed Enter.
+
+### Build
+
+- In projects where the wetness calculation disk cache (`Library/RealWet`) is full, the clean-up that ran each time a new cache entry was written now takes less time. Builds that recalculate every outfit are a few seconds faster. What is deleted and what is kept is the same as before.
+
+### Purchase activation
+
+- The **Activation guide** and **Privacy** buttons in the activation window open the page in the language chosen in the activation window. The purchase activation guide link in the package README also opens the page in each language. [Purchase activation](./license-activation.mdx)
+
+## 1.1.1 — Outfits that uploaded dry, and the wet edge in the preview {/* #111 */}
+
+If you use 1.1.0, import the new package over it. Your saved settings do not change.
+
+### Uploads after running short of memory
+
+- Fixed a problem where, if Unity failed to compile a wet shader at a moment when the PC was short of memory, every outfit using that shader was built without wetness in later uploads. Unity remembers this failure even after a restart, so the same thing happened in uploads after enough memory was free again.
+- Now, if such an out-of-memory record exists when you upload, <ProductName /> compiles the shader variant that failed once more. If it compiles, it imports that shader again to clear the record, and the outfits are uploaded wet. This check takes about 10 seconds per shader; without such a record the upload time is unchanged.
+- If memory runs short again in that compile, the outfits that use that shader are uploaded without wetness as before, and the next upload checks again. In that case, please close other programs and upload again.
+- Preparing again after you change an outfit no longer fails because of this record.
+- When the shader code really doesn't compile, only the outfits that use that shader are uploaded without wetness, as before, and the upload doesn't stop.
+
+### Warnings for outfits uploaded without wetness
+
+- Each outfit's NDMF warning now shows its own name. In 1.1.0, the warnings of all outfits using the same shader showed the name of the first outfit.
+- The warning shows the shader variant that didn't compile, and if a material has the same keywords as that variant, the name of that material too.
+- The Console shows one line per shader, listing the outfits uploaded without wetness because of that shader. [NDMF warnings](./troubleshooting.mdx#ndmf-warnings)
+
+### Wet edge in the preview
+
+- The Unity preview now shows the starting value (75%) of the in-game **Wet Edge: Sharp to Soft** dial. In 1.1.0 only the in-game menu changed to 75% while the preview showed 50%, so wet edges in the preview were sharper than in the game.
+- On avatars that had this dial removed from their in-game menu, the preview shows 50% (the edge set in Unity), as in the game.
+
 ## 1.1.0 — Natural Sweat, a new sweat point layout {/* #110 */}
 
 If you use 1.0.4 or earlier, import the new package over it and upload again. Your saved settings and the positions of your wet start points and protection regions do not change. There are two exceptions: Classic sweat points that were stronger than 100% (armpit 140%, side of the breast and inner upper arm 105%, inner thigh 110%) become 100% if they are still at the old default (see **Classic points above 100%** below), and the in-game **Wet Edge** dial starts at 75% from the next upload (see **Default of the in-game Wet Edge dial** below). With the import alone, an avatar that is already installed keeps its current sweat point layout (Classic), and outfits you already registered keep their wet look, apart from these two exceptions. When you press **Update** in the setup window, you are asked whether to switch to the new layout, **Natural Sweat** (see below). The in-game menu items, their parameter names and their sync bits stay the same too. 1.1.0 adds no new in-game menu item, so for an avatar that keeps the Classic layout you don't need to press **Update** in the setup window.
