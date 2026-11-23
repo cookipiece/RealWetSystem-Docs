@@ -31,6 +31,22 @@ This page lists the main changes in each version of <ProductName />, newest firs
 - The menu files made for each avatar are in `Assets/CookiTools/Generated/RealWet`, outside the package folder, so overwriting the package doesn't delete them.
 - Updating doesn't need purchase activation. However, uploads from a PC that is not activated leave the effects out, so please complete [purchase activation](./license-activation.mdx) on the PC you upload from.
 
+## 1.2.1 — Outfits that stayed dry after the PC ran short of memory {/* #121 */}
+
+If you use 1.2.0, import the new package over it. Your saved settings and the wet look do not change. The wet shaders are the same as in 1.2.0, so the first upload after updating does not take long again.
+
+### Uploads after running short of memory
+
+- Fixed a problem where, after Unity once failed to compile a wet shader at a moment when the PC was short of memory, every outfit using that shader was uploaded without wetness, even after restarting Unity. Unity saves this failure in the project and shows it again after a restart, and the [1.1.1 fix](#111) included in 1.2.0 did not recognize a record read back this way. The NDMF warning then showed `Unity reported an error in the prepared build shader`.
+- Now, when <ProductName /> sees such a record, it compiles the shader variant that failed once more. If it compiles, it clears the record, uploads the outfits wet, and prints one line per shader in the Console. Later uploads skip this check.
+- If memory runs short again in that compile, the outfits that use that shader are uploaded without wetness, as before. The warning then says the PC ran short of memory. Please close other programs and build again.
+- When the shader really doesn't compile, only the outfits that use that shader are uploaded without wetness, as before, and the upload doesn't stop.
+- lilToon outfits work the same way. In 1.2.0, a lilToon outfit with such a record was uploaded without wetness, and the Console wrongly said the lilToon version had not been checked yet.
+
+### Warnings for outfits uploaded without wetness
+
+- When several outfits that use the same shader are uploaded without wetness, each warning shows that outfit's own name. In 1.2.0, every warning could begin with the first outfit's name.
+
 ## 1.2.0 — Deeper soaked areas, gloss on dark clothes, Poiyomi 11.0.50 {/* #120 */}
 
 If you use 1.1.x, import the new package over it. Your saved settings and the positions of your wet start points and protection regions do not change, and the in-game menu items, their parameter names and their sync bits stay the same too. From the preview and your next upload, the wet look changes as described under **Wet look** below.
