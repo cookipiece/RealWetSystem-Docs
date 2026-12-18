@@ -16,6 +16,7 @@ This page lists the main changes in each version of <ProductName />, newest firs
 4. If red errors remain in the Console right after importing, please restart Unity once.
 5. The fixes of a new version apply once you import it and upload again. To add a new in-game menu item, press **Update** once for each avatar in **CookiTools > RealWetSystem > Setup／Uninstall**.
    - In 1.0.3, an avatar that also uses RealSweatSystem gets **Wet Clothes Only Visible to Me** and uses 1 more sync bit.
+   - After you import 1.3.0, the setup window shows new cards (picture cards). Saved choices stay as they are unless you pick a card. After importing, please press **Update** once in the setup window. [1.3.0](#130)
    - On an avatar whose sweat point layout is Classic (the layout up to 1.0.4), pressing **Update** first opens a window titled **The sweat point layout has changed**. **Switch to the new layout** switches to **Natural Sweat** and then updates; **Keep the current one**, or closing the window, updates with Classic as it is. [Sweat point layouts in 1.1.0](#110)
    - When that window doesn't appear and the saved start points differ from a freshly made copy of the sweat point layout in use, the **Update RealWetSystem** window asks you to choose **Reset Wet Start Points**, **Keep Current Settings** or **Cancel**. Reset makes the layout in use again; it doesn't switch to the other layout. If you're not sure, please choose **Keep Current Settings**. A progress bar appears while it updates.
 
@@ -30,6 +31,99 @@ This page lists the main changes in each version of <ProductName />, newest firs
 - Only old default looks you never touched switch once to the new default look. When that happens, a notice and **Revert...** appear in **RealWet > Outfit Management**. If you update with **Switch it to the new default while updating** turned off in the setup window, nothing is switched.
 - The menu files made for each avatar are in `Assets/CookiTools/Generated/RealWet`, outside the package folder, so overwriting the package doesn't delete them.
 - Updating doesn't need purchase activation. However, uploads from a PC that is not activated leave the effects out, so please complete [purchase activation](./license-activation.mdx) on the PC you upload from.
+
+## 1.3.0 — Sole and palm wet shape (experimental), leg and arm points, one-layer wet look, picture cards in the setup window {/* #130 */}
+
+If you use 1.2.1, import the new package over it. After importing, please press **Update** once in the setup window. This adds the leg and arm wet start points, and the sole and palm wet start points and the new chest and groin protection shapes follow what you choose in the setup window. Your saved settings and the positions of wet start points and protection regions don't move, and the in-game menu items, parameter names and synced bits stay the same.
+
+:::note[The first preview or upload after updating takes much longer than usual]
+The shader code that draws the wet look changed in this version, so <ProductName /> builds its wet shaders once more, Unity compiles them again, and where each outfit gets wet is calculated once more. Even if the progress looks stuck, please don't close Unity while it is using the CPU; wait for it. From the second time on, it is as usual.
+:::
+
+### Newly wet: soles, palms, legs and arms
+
+- The soles of socks and stockings get wet in the shape a standing foot presses on the floor, starting at the heel, the ball and the toes.
+- The palms of gloves get wet in the shape of a hand against a wall, starting at the fingertips and the palm.
+- The sole and palm wet shape is an experimental feature and is off by default. Checking card 6 in the setup window adds it. The shape may not fit some avatars or outfits.
+- Wet start points appear on the backs of the thighs and calves, the inner thighs and arms, the fronts of the knees and the points of the elbows.
+- A new install includes the leg and arm points, and the sole and palm points only when card 6 is checked. On an avatar that is already installed, **Update** adds the leg and arm points, and the sole and palm points are decided in card 6 of the setup window. Points you deleted yourself are not added again.
+- On avatars with high heels, heel shape keys that Modular Avatar turns on are set back to flat when the sole shape is measured. Shape keys turned on by hand in the scene are measured as they are set.
+- Feet shaped like animal feet or hooves don't get points placed wrongly up the leg. A foot without separate toes gets one point where it touches the ground.
+- Shoes don't get wet in the sole wet shape.
+- Sole and palm points you moved yourself, and hands or feet whose shape can't be measured, get wet from points as before. Only outfits whose shape calculation fails get wet as before, and the upload doesn't stop.
+- For details, see [Leg and arm points](./usage/wet-start-points.mdx#limbs) and [Sole and palm wet shape](./usage/wet-start-points.mdx#sole-palm).
+
+### Wet look
+
+- Wet areas now spread as one layer: darkest where the wetness started, fading evenly toward the edge, without the boundary that used to appear between the darker and the lighter wet parts. Gloss follows the same shape.
+- The see-through of sweat-soaked clothing also spreads as one soft area instead of a bounded patch, and shows slightly more than before.
+- Sweat-soaked clothing shows through less where it only lightly touches the body than where it is pressed against it.
+- Places that only looked faintly wet before can now look fully wet.
+- Clothing that only lightly touches the body can show through more than in 1.2.1 at a high **See-Through Strength**.
+- An outfit's **Darken Later (%)** and **Light-to-Dark Blend (%)** no longer change the look of clothes that get wet from body contact. Both settings are still there. [Advanced Look Settings](./usage/wet-settings.mdx#look)
+- The middle of the chest spreads as one round patch. This changes only for a new install or when the sweat point layout is applied again.
+- The left and right buttock points of a pair are now the same size. This too changes only for a new install or when the layout is applied again.
+- Loose bottoms such as shorts get wet at the front too.
+- Places right next to an area that got wet first, which used to get wet much later and look stepped, now join smoothly. Nowhere gets wet later than before.
+- **Both** now adds the two methods at full strength. Up to 1.2.1, it weakened each method while mixing them, so **Both** got less wet than either method alone. Avatars using **Both** look wetter and more see-through than before from the next preview and upload. Protection regions still block the see-through.
+- So the mixing weight of **Both** (in **RealWet > Wetness Settings** and the setup window) is gone. A weight saved earlier stays but is no longer used.
+
+### See-through protection
+
+- The recommended chest protection has a new shape. The middle is fully covered as before, and the outer edge fades out slowly over a wider band.
+- The dark ring and the hard cut-off line at the protection edge are gone.
+- **Soft edge** now shows at the width you set.
+- Avatars whose chest protection was saved in the earlier recommended shape choose **Keep the current one** or **Switch to the new recommended shape** in the setup window when updating. Switching changes only the size, not the position. Without a choice nothing changes. [Chest see-through protection shape](./tutorial.mdx#chest-shape)
+- The recommended groin protection has a new shape: a smaller middle is fully covered, and the outer edge fades out slowly over a wider band. New installations get this shape. Avatars saved with the earlier recommended shape can switch to it with a card in the setup window when updating; without switching, the size stays.
+- Groin protection made from the recommendation, saved ones included, now fades out over a wider, softer outer edge. Its size stays, and protection regions you made yourself are unchanged.
+- Avatars whose groin protection was saved in the earlier recommended shape choose **Keep the current one** or **Switch to the new recommended shape** in the setup window when updating. Switching changes only the size, not the position. Without a choice nothing changes. [Groin see-through protection shape](./tutorial.mdx#groin-shape)
+- At a **See-Through Strength** of 50% or less, the edge of a protected area is covered the same way as before. Above 50%, the edge of a protected area shows through less than before. Nowhere is covered less than before. Avatars installed earlier keep their saved **See-Through Strength** (50% was the start up to 1.2.1); new installations start at **Clear** (100%).
+
+### Setup window
+
+- The choices are square picture cards, as in the RealSweatSystem setup window. [Setup window options](./tutorial.mdx#setup-options)
+- The **Install** and **Update** buttons are always visible at the bottom of the window.
+- Card 3, **Where should wetness start?**: **From Where It Touches the Body** is renamed **From Parts Close to the Skin**. It wets the same way. The lines of the three cards changed too: **From Sweat Spots (Recommended)** says "Gets wet starting from the set points.", **From Parts Close to the Skin** says "Gets wet first where the clothing touches or sits close to the skin." and **Both** says "Starts from the set points and spreads along the parts close to the skin." The same names are used in **RealWet > Wetness Settings**, the outfit screen and the guide. In English, **Both** is named **Both (Sweat Spots and Close to the Skin)**.
+- Card 5, **See-through protection**: choose **Protection on** or **Protection off** by picture, and on a new install you can also check **Add no protection regions**.
+- Card 6, **Sole and palm wet shape** (new, experimental): one box decides whether to add them. On a new install and on an avatar that doesn't have them yet, the box starts unchecked. On an avatar that has them, it starts checked, and unchecking the box and updating removes the sole and palm points; the leg, arm and other points stay. On an avatar without them, checking the box and updating adds them. If the same update resets the wet start points or switches to the new layout, the box is still followed. A line below the box tells you the current state or what updating will do.
+- New card **In-game menu**: choose **All** (default), **Simple** or **Keep your own selection**.
+- New card **How strongly wet clothes show through**: choose **Subtle** (50%) or **Clear** (100%). A new install starts with **Clear**. Up to 1.2.1, installs started at 50%.
+- New card **Body hidden by MA**: choose **As the outfit sets it** or **Show the body again**. A new install starts with **Show the body again**. Up to 1.2.1, installs started with it off.
+
+### Outfits and body
+
+- On outfits with **Show the body again** on, the body hidden by that outfit's MA Shape Changer and Mesh Cutter all comes back.
+- Even if a material slot can't be prepared, only that slot stays dry; the rest gets wet and the body comes back.
+- The body notice box appears only for outfits that actually hide the body.
+- When a new outfit is registered, shoe slots don't get see-through.
+
+### With AAO (Avatar Optimizer)
+
+- With AAO **Trace and Optimize** automatic mesh merging, outfits no longer upload dry when a hidden mesh that is never turned on uses the same material as a wet part. The outfit stays wet even when AAO removes that hidden mesh.
+- Also fixed: outfits that went dry after automatic mesh merging because of toggles in a controller on the avatar root's Animator, which the game never uses.
+- Outfit parts merged with an AAO **Merge Skinned Mesh** component now get wet. Merge only wet parts of one outfit that use the same wetness settings. If a mesh that cannot get wet with them is in the merge, the **Other avatar tools** section of the setup window tells you.
+- As before, never merge the body with clothes. If you do, every outfit that uses that body uploads dry, and the setup window tells you.
+- A hidden part that is never turned on is no longer reported as a dry part when AAO removes it.
+- [AAO in Compatibility](./compatibility.mdx#optimizers)
+
+### Experimental
+
+- Added the experimental option **lilMCR support**. Only lilMCR's ten standard shaders get wet; if a lilMCR update changes its shader structure, those parts stay dry until a <ProductName /> update (uploads never stop). [Experimental features](./advanced.mdx#experimental)
+
+### Fixes
+
+- Fixed copies of outfit parts appearing when you dragged an avatar prefab into the Scene view.
+- Fixed part settings of duplicate settings removed during installation staying behind.
+- Fixed the outer layer of outfits with many parts being registered as **No See-Through**.
+- Fixed stocking soles barely getting wet on avatars with a body shape key whose name contains `縮` turned on.
+- Fixed a Console error when opening the **Check affected Shape Keys** list.
+- Fixed a reddish shade on skin seen through dark clothes when **See-Through Strength** is above 50%. It now shows through without the shade, as with white clothes.
+
+### Explanations
+
+- The explanations of **Maximum Wet Range** and **Reduce Outfit Differences** now say they are a guide, not an exact share.
+- Three notes were added to the wet start point settings: an earlier wet spot nearby on the same garment can spread here sooner; **Slow** has an effect on large spheres only; small spheres can wet up to twice as far as the wet reach line.
+- On avatars whose in-game **See-Through Strength** starts with **Clear**, that menu item is named **See-Through Strength (Default 100%)**.
 
 ## 1.2.1 — Outfits that stayed dry after the PC ran short of memory {/* #121 */}
 

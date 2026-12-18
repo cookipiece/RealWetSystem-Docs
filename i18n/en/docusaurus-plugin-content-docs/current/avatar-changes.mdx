@@ -55,6 +55,7 @@ Give the jacket's slots a high manual number (e.g. 20), or register the jacket t
 ## Depth and shadows
 
 - Where wet clothing turns see-through, it drops out of the depth pass as far as it is see-through. So less dark SSAO shading is left on the body behind see-through clothing.
+- When the in-game **See-Through Strength** is above 50%, the shadow and depth of **Natural See-Through** clothing also drop out as far as the clothing visibly shows through. So no shadowed rim is left around a see-through area, and skin seen through dark clothes gets no shade. At 50% or less, nothing changes.
 - Each see-through slot may add up to one depth-only draw. Dry clothing is unchanged.
 - Turning off **Soften Wet Shadows** in game (on by default) turns off only the extra relief <ProductName /> adds. The original shader's SSAO and shadow settings are not changed.
 
@@ -70,7 +71,7 @@ Give the jacket's slots a high manual number (e.g. 20), or register the jacket t
 - Synced parameters (named `Cooki/ClothWet…`) are used only for the menu items you choose. The recommended menu of a new install uses 87 bits (88 bits on an avatar that also uses RealSweatSystem). See [Sync cost](./usage/in-game-menu.mdx#sync-cost).
 - Outfits you add to the avatar after installing are registered automatically. You can turn this off in **RealWet > Outfit Management > Detect new outfits automatically**.
 - Your own menus, MA components and hierarchy are never edited or deleted. If you move RealWet's menu or remove its MA components, the tool treats that as your choice and leaves it.
-- Only for outfits where you turn on **Restore MA-Hidden Body for This Outfit** (off by default), the upload copy skips MA Shape Changer's body hiding. The MA settings in your scene are not changed.
+- Only for outfits where **Restore MA-Hidden Body for This Outfit** is on, the upload copy skips the body hiding of MA Shape Changer (and MA Mesh Cutter). A new install starts with it on; avatars installed with 1.2.1 or earlier keep their saved value. The MA settings in your scene are not changed.
 
 ## Build
 
@@ -80,16 +81,18 @@ Give the jacket's slots a high manual number (e.g. 20), or register the jacket t
 - **d4rk Avatar Optimizer:** when a shader-rewriting setting is on, only the wet parts are added to the exclusion list, for this upload only. Your saved d4rk settings are not changed.
 - **TexTransTool:** the tool wets the materials as TTT left them.
 
-## Experimental: PCSS4VRC (lilToon) and lilSSRT {/* #experimental */}
+## Experimental: PCSS4VRC (lilToon), lilSSRT and lilMCR {/* #experimental */}
 
-Both are turned on per avatar in the setup window under **Advanced settings > Experimental**. They are off by default.
+All three are turned on per avatar in the setup window under **Advanced settings > Experimental**. They are off by default.
 
 - When on, the tool makes wet shaders on your PC, in its Generated folder, from that shader's files installed there and <ProductName />'s own files. Please do not export these shaders or share them with others.
-- The <ProductName /> package contains no PCSS4VRC or lilSSRT code. That shader's files and your original materials are not changed.
+- The <ProductName /> package contains no PCSS4VRC, lilSSRT or lilMCR code. That shader's files and your original materials are not changed.
 - RealRainSystem's rain does not fall on these parts.
 - **PCSS4VRC (lilToon):** checked with 10.1.5. These parts stay at render queue 2499 or below. While the option is off, parts that PCSS4VRC replaces do not get wet in the upload; the preview and the NDMF result tell you.
 - **lilSSRT:** supports the lilSSRT, lilSSRT/RTAO and lilSSRT/GTAO shaders of 1.4.3, and the AOTessellation shaders used when AO is on. With any other version, lilSSRT parts are built dry and the build does not stop. The render queue is the same as for normal lilToon clothing.
+- **lilMCR:** checked with 1.8.5. Supports lilMCR's ten standard shaders (Opaque, Cutout, Transparent, One Pass and Two Pass Transparent, each with and without Outline); other lilMCR shaders stay dry. Other versions are tried as an experiment; if the shader structure changed so they can't be made wet, lilMCR parts are built dry and the build does not stop. The render queue is the same as for normal lilToon clothing.
 - Please report problems with RealWet and lilSSRT used together to RealWet, not to the lilSSRT author. lilSSRT ©MeltzzZ
+- Please also report problems with RealWet and lilMCR used together to RealWet, not to the lilMCR author.
 
 ## Hair
 

@@ -1,7 +1,7 @@
 ---
 id: advanced
 title: Advanced features
-description: Covers per-outfit settings, see-through strength and dark-color see-through, layered clothes and render queues, Whole Area, experimental features (PCSS4VRC and lilSSRT), using RealSweatSystem and RealRainSystem, optimization tools, parameters and upload size.
+description: Covers per-outfit settings, see-through strength and dark-color see-through, layered clothes and render queues, Whole Area, experimental features (PCSS4VRC, lilSSRT and lilMCR), using RealSweatSystem and RealRainSystem, optimization tools, parameters and upload size.
 ---
 
 # Advanced features
@@ -32,11 +32,12 @@ See-through is set in three places.
 | --- | --- |
 | The part's see-through method | **No See-Through (Thick Fabric)**, **Natural See-Through**, **Dark Colors Also Show Through** |
 | The part's **How Much It Shows Through (%)** and **Dark Areas Show Through (%)** | How much the clothes show through when fully wet, and how much black areas show through |
-| The in-game **See-Through Strength (Default 50%)** and **Wet See-Through Mode** | Changes the see-through of all outfits at once in game |
+| The in-game **See-Through Strength** and **Wet See-Through Mode** | Changes the see-through of all outfits at once in game |
 
 - With **Natural See-Through**, dark fabric shows through less. To make black clothes show through too, choose **Dark Colors Also Show Through**. When newly chosen, **How Much It Shows Through** starts at 60% (35% for the other methods).
 - If only black patterns show through too much with **Natural See-Through**, lower **Dark Areas Show Through (%)**.
-- The in-game **See-Through Strength** at 100% makes clothes show through strongly on purpose. Less-wet areas and dark clothes show through sooner too.
+- At 50%, the in-game **See-Through Strength** keeps the see-through set on the parts; 100% shows through more strongly than that. Less-wet areas and dark clothes show through sooner too. Above 50%, skin seen through dark clothes also shows without a shade, as with white clothes.
+- Where **See-Through Strength** starts is chosen in the setup window's [How strongly wet clothes show through](./tutorial.mdx#see-through-card). A new install starts at 100% (**Clear**); avatars installed with 1.2.1 or earlier keep their saved value (it started at 50% up to 1.2.1).
 - **Force See-Through When Wet** makes wet areas show through even on **No See-Through** parts. Protection regions still block.
 - No setting changes the original material's transparency or holes.
 
@@ -69,11 +70,11 @@ Turn on the in-game **Whole Area** and the whole garment gets wet evenly, regard
 
 For details, see [In-game menu](./usage/in-game-menu.mdx#whole-area).
 
-## Experimental features: PCSS4VRC (lilToon) and lilSSRT {/* #experimental */}
+## Experimental features: PCSS4VRC (lilToon), lilSSRT and lilMCR {/* #experimental */}
 
-Outfits that use PCSS4VRC (lilToon) or lilSSRT can also get wet with experimental features. Both are **off by default**, and you turn them on per avatar in **Advanced settings > Experimental** in the setup window. This card appears only when those shaders are on this PC.
+Outfits that use PCSS4VRC (lilToon), lilSSRT or lilMCR can also get wet with experimental features. All three are **off by default**, and you turn them on per avatar in **Advanced settings > Experimental** in the setup window. This card appears only when those shaders are on this PC.
 
-{/* SHOT U09b: Advanced settings with the Experimental card (needs a project with PCSS4VRC or lilSSRT) */}
+{/* SHOT U09b: Advanced settings with the Experimental card (needs a project with PCSS4VRC, lilSSRT or lilMCR) */}
 
 | State | PCSS4VRC (lilToon) | lilSSRT |
 | --- | --- | --- |
@@ -85,15 +86,24 @@ Outfits that use PCSS4VRC (lilToon) or lilSSRT can also get wet with experimenta
 This feature wets only lilToon's standard families. Parts whose lilToon **Multi** or **MultiOutline** (and Tessellation or Lite) materials PCSS4VRC replaces stay dry in the upload even with the feature on, and an NDMF warning appears. In 1.0.0 that warning may tell you to turn the feature on. If it is already on, the part is in one of these families and does not get wet. To make it wet, switch that material to a standard lilToon shader, or leave it out of PCSS4VRC's conversion.
 :::
 
-Good to know for both:
+The difference when **lilMCR support** is on or off:
+
+| State | lilMCR |
+| --- | --- |
+| **Off** (default) | lilMCR parts stay as an unsupported shader and don't get wet. A notice and a button to turn the feature on right away appear above the preview. |
+| **On** | Outfits using lilMCR's ten standard shaders (Opaque, Cutout, Transparent, One Pass and Two Pass Transparent, each with and without Outline) get wet. Lite, Tessellation, Fur, Gem, Refraction, Multi, FakeShadow, Overlay, outline-only and lilMCR PCSS shaders stay dry. |
+| Verified version | 1.8.5. Other versions are tried as an experiment. If a lilMCR update changes its shader structure, those parts are built dry with a notice until a <ProductName /> update. Uploads never stop. |
+
+Good to know for all three:
 
 - When you turn it on, <ProductName /> creates separate wet shaders from the files of that shader installed on this PC (in the Generated folder). **Please do not export these shaders or share them with others.**
-- The <ProductName /> package contains no PCSS4VRC or lilSSRT code. It does not change those shaders' files or your original materials.
+- The <ProductName /> package contains no PCSS4VRC, lilSSRT or lilMCR code. It does not change those shaders' files or your original materials.
 - RealRainSystem's rain does not fall on these parts. With a RealRain version that can skip such parts, rain still falls on the other outfits.
 - If those shaders are present at the first install, RealWet asks once whether to turn the feature on. It doesn't block the install, and you can change it later.
 - When you upload with lilSSRT on, shader compile errors (X8000, `SINGLE_PASS_STEREO`) may appear in the Console. The original lilSSRT shaders show the same errors, and they don't change the upload result.
 - PCSS4VRC also makes copies (`_pcss`) of lilSSRT materials, but it leaves their shader as lilSSRT. So lilSSRT parts follow the lilSSRT experimental feature.
 - For problems when using <ProductName /> with lilSSRT, please contact Cooki, not the lilSSRT author. lilSSRT ©MeltzzZ
+- For problems when using <ProductName /> with lilMCR, please also contact Cooki, not the lilMCR author.
 
 ## Using it with RealSweatSystem {/* #realsweat */}
 
@@ -163,7 +173,8 @@ For detailed measurements, see [Performance](./performance.mdx#upload-size).
 
 On outfits where the creator hid the body under the clothes with MA Shape Changer, there is no body inside, so the clothes look empty when they turn see-through.
 
-- Turn on **Restore MA-Hidden Body for This Outfit** in **Advanced Settings > MA Body Restoration (Advanced Compatibility)** on the outfit or part, and RealWet removes that body hiding from the copy made for upload. It is off by default.
+- Turn on **Restore MA-Hidden Body for This Outfit** in **Advanced Settings > MA Body Restoration (Advanced Compatibility)** on the outfit or part, and RealWet removes that body hiding from the copy made for upload. A body hidden by that outfit's MA Mesh Cutter comes back too.
+- A new install starts with it on (the setup window's [Body hidden by MA](./tutorial.mdx#ma-body-card)). Up to 1.2.1 it started off, and avatars installed then keep their saved value when you update. If you pick a card in the setup window and update, it is applied to every outfit.
 - When it's on, the body stays **even while the clothes are dry**, so skin may poke out through the clothes or overlap them when you move.
 - Press **Check affected Shape Keys** below the checkbox to see which shape keys are affected.
 - It doesn't change the MA settings in the scene or the original mesh. Please check both the dry state and the wet state in Build & Test.

@@ -49,6 +49,8 @@ Please start by finding your symptom in the table below. If a problem keeps comi
 | Underwear or decorations vanish at some angles | [Layered clothes vanish or draw in the wrong order](#layer-issues) |
 | Other clothes or decorations look wrong after you changed a render queue or the layer order | [Other clothes look wrong after changing the render queue](#layer-side-effects) |
 | Dark shading remains where clothes show through | Check that part's shading relief and the in-game **Soften Wet Shadows**. |
+| Skin seen through dark clothes has a reddish shade when **See-Through Strength** is above 50% | This was a problem up to 1.2.1 and is fixed in 1.3.0. [Updating over an earlier version](#updating) |
+| The sole wet shape looks wrong (only the toes and the ball of the foot get wet, or the whole sole gets evenly wet) | This can happen on an avatar whose foot shape for heels is set by turning on shape keys by hand in the scene. If it looks wrong, uncheck card 6 in the setup window. [Sole and palm wet shape](./usage/wet-start-points.mdx#sole-palm) |
 | The body is missing where clothes show through | The outfit creator may have hidden the body with MA Shape Changer. [Advanced features](./advanced.mdx#ma-hidden-body) |
 | The chest or groin shows through | [See-through protection](./usage/see-through-protection.mdx#checking) |
 | You don't know what changed after an update | [Updating over an earlier version](#updating) |
@@ -216,7 +218,7 @@ How to fix it:
 
 - After a change, please check the preview at 50% and 100%.
 - Please check protection from the front, side and back, as in [How to check](./usage/see-through-protection.mdx#checking).
-- When the wet start mode is **From Where It Touches the Body**, start points are not used, so moving a sphere doesn't change where clothes get wet. The same is true while the in-game **Whole Area** is on.
+- When the wet start mode is **From Parts Close to the Skin**, start points are not used, so moving a sphere doesn't change where clothes get wet. The same is true while the in-game **Whole Area** is on.
 
 ## Layered clothes vanish or draw in the wrong order {/* #layer-issues */}
 
@@ -300,6 +302,10 @@ After a change, please check the front, side and back in the preview. Switch any
 | **RealWet: the menu is full, so this upload has no Wet Clothes Only Visible to Me** | The main page already has 8 items and there is no **See-Through Protection** page. Other players see this upload's clothing wetness as usual. | In **RealWet > In-Game Menu**, turn on **See-Through Protection Range** or **See-Through Protection Strength**, or turn off one item of the main page; then press **Apply / Update Runtime Menu** and upload again. [Wet Clothes Only Visible to Me](./usage/in-game-menu.mdx#linked-local-only) |
 | **RealWet: the last upload check could not run** / **RealWet: the final wetness coverage check could not finish** | The earlier checks passed, and the upload continues. Changes after that point could not be checked. | Check the outfits on the uploaded avatar. |
 | `Could not check the D3D11 texture limit` | The shader's texture count could not be checked. | See [Texture limit](#texture-limit). |
+| **The sole / palm wet shape could not be baked on this garment (texture budget), so its earlier wet start points are used.** | The garment's wetness data had no room left for the sole and palm wet shape. Only that garment gets wet from its wet start points as before, and the build doesn't stop. | Nothing to fix. You can upload as it is. |
+| **The wet shape of … could not be measured, so its wet start points are used there.** (… is the left foot, the right foot, the left hand or the right hand) | For information. The shape of that hand or foot could not be measured, so it gets wet from its wet start points instead of the wet shape. The details give the reason in English. | Nothing to fix. If the reason mentions the body or skin and the avatar's hands or feet are separate meshes, check that those skin meshes are in the setup window's [1. Body meshes](./tutorial.mdx#body). |
+| **A sole / palm wet start point you changed stays a point, so … keeps its points instead of the wet shape.** | For information. A hand or foot whose sole or palm points you moved or changed gets wet from those points instead of the wet shape. The details list the changed points. | If you want to keep your changes, nothing to fix. To go back to the wet shape, choose **Remake sole, hand, leg and arm wet start points** in the editor's **Preset ▼**. Your changed values are made again. |
+| `[RealWet] The sole / palm wet shape failed on '…' (…), so that garment keeps its wet start points.` (Console) | The sole and palm wet shape calculation failed for that garment. Only that garment gets wet from its wet start points as before, and the upload doesn't stop. The NDMF results window also shows the **The wet shape of … could not be measured…** notice above, with the error name and message in its details. | You can upload as it is. If it keeps appearing, please copy the [diagnostic report](#support) and contact us. |
 
 - These warnings don't stop the build. If the build did stop, please check the **first red error** in the Console separately. The final `Build was aborted` alone doesn't tell you the cause.
 - If you use a tool that changes outfit meshes during the upload, that outfit or part can go up dry with this warning. Please see [Tools that change outfit meshes](#mesh-tools) below.

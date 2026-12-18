@@ -15,15 +15,17 @@ By default, the **Wet** menu (**젖음** in Korean, **濡れ** in Japanese) goes
 
 ## Menu layout {/* #layout */}
 
-With the recommended set (new install), the menu looks like this. Buttons you didn't choose are not added.
+With the recommended set (new install, **All** in the setup window's **In-game menu** card), the menu looks like this. Buttons you didn't choose are not added.
 
 | Location | What goes there |
 | --- | --- |
 | **Wet** (main page) | **Show Clothing Wetness**, **Wetness Amount** (with RealSweat: **Link RealSweat** and **Wetness Amount (Unlinked)**), **Whole Area**, **Fast Dry**, **Hold Current State (For Photos)**, **Only Visible to Me** (when used without RealSweatSystem), **See-Through Protection**, **Wet Tuning** |
 | **Wet > See-Through Protection** | **Private Area Protection**, **See-Through Protection Range (50% = Standard)**, **See-Through Protection Strength (100% = Full Block)**, **Wet Clothes Only Visible to Me** (with RealSweatSystem) |
-| **Wet > Wet Tuning** | **Maximum Wet Range (%)**, **Wet Appearance (Default 50%)**, **Wet Gloss (Default 50%)**, **See-Through Strength (Default 50%)**, **Wet See-Through Mode**, **Wet Edge: Sharp to Soft**, **Soften Wet Shadows**, **Spread Wetness Wider (Advanced)** |
+| **Wet > Wet Tuning** | **Maximum Wet Range (%)**, **Wet Appearance (Default 50%)**, **Wet Gloss (Default 50%)**, **See-Through Strength (Default 100%)**, **Wet See-Through Mode**, **Wet Edge: Sharp to Soft**, **Soften Wet Shadows**, **Spread Wetness Wider (Advanced)** |
 | **Wet > Outfit Visibility** | Toggles that hide the wet look for each outfit group (only if you made groups) |
 
+- **See-Through Strength** is named **See-Through Strength (Default 100%)** on avatars that start with **Clear** in the setup window's **How strongly wet clothes show through** (new installs), and **See-Through Strength (Default 50%)** on other avatars (including those installed with 1.2.1 or earlier).
+- If you choose **Simple** in the setup window's **In-game menu** card, **Wet Appearance (Default 50%)**, **Wet Gloss (Default 50%)**, **See-Through Strength**, **Wet Edge: Sharp to Soft**, **Soften Wet Shadows**, **Spread Wetness Wider (Advanced)**, **See-Through Protection Range (50% = Standard)**, **See-Through Protection Strength (100% = Full Block)** and **Wet Clothes Only Visible to Me** are left out. A left-out control stays at its set value.
 - The names and the order match RealSweatSystem's **Sweat** menu. The main page has **Show Clothing Wetness** and the wetness amount first, then the toggles, then the submenus.
 - One page has 8 slots. If **Wet Tuning** has 9 or more items, **Next** appears after 7 of them and the rest continue there. **Spread Wetness Wider (Advanced)** is always the last slot.
 - If the main page is full, **Whole Area** goes into the first slot of **Wet Tuning**.
@@ -74,11 +76,11 @@ The dials are listed in the order they appear in the menu. **Wet See-Through Mod
 | **Maximum Wet Range (%)** | The maximum range wetness spreads to | The starting value is your Unity setting (40% in a new install). It is not a share of the whole clothing area. |
 | **Wet Appearance (Default 50%)** | The strength of the wet color, saturation and see-through | 50% is the look as you set it. Gloss is adjusted separately. |
 | **Wet Gloss (Default 50%)** | The wet reflection <ProductName /> adds | 0% adds no gloss, and 100% doubles it. The original material's reflection stays. On bright clothes, the broad watery gloss grows a lot above 50%, and at 100% the wet gloss is clearly visible even on white clothes ([Wet look](./wet-settings.mdx#look)). |
-| **See-Through Strength (Default 50%)** | Only the see-through added by wetness | 0% adds no see-through, and 100% makes it strong on purpose (less-wet areas and dark clothes show through sooner too). |
+| **See-Through Strength (Default 100%)** | Only the see-through added by wetness | 0% adds no see-through, 50% is as configured, and 100% is stronger than that (less-wet areas and dark clothes show through sooner too). A new install starts at 100% (**Clear**). Avatars installed with 1.2.1 or earlier and avatars set to **Subtle** in the setup window start at 50%, and the dial is named **See-Through Strength (Default 50%)**. |
 | **Wet Edge: Sharp to Soft** | The transition between dry and wet areas | The default is 75%. 50% is the edge you set in Unity, 0% is much sharper, and 100% is wide and soft. It doesn't change the edges of protection regions. |
 | **Spread Wetness Wider (Advanced)** | How far light wetness spreads at the same wetness amount | 0% keeps your settings as they are, and 100% widens it the most. Areas that are already fully wet are not widened further. |
 
-**Default 50%** does not mean the original material is shown at only 50%. 50% is the look you set in Unity.
+**Default 50%** does not mean the original material is shown at only 50%. 50% is the look you set in Unity. **See-Through Strength (Default 100%)** means the dial starts at 100%; 50% is still the see-through you set in Unity.
 
 {/* SHOT R10: Wet Edge 0 / 100 % at wetness 50 % */}
 [![Wet Edge 0% vs 100% (Wetness Amount 50%). 0% gives sharp edges, 100% gives soft, blended edges.](/img/compare/R10-en.webp)](/img/compare/R10-en.webp)
@@ -143,7 +145,7 @@ The **Wet > Whole Area** toggle.
 
 | Toggle | Result |
 | --- | --- |
-| Off (default) | Clothes get wet the way you set them up in Unity. Wetness starts from the method you chose (**From Sweat Spots**, **From Where It Touches the Body** or **Both**) and spreads. |
+| Off (default) | Clothes get wet the way you set them up in Unity. Wetness starts from the method you chose (**From Sweat Spots**, **From Parts Close to the Skin** or **Both**) and spreads. |
 | On | The whole garment gets wet evenly. Start points and spreading are not used; the wetness amount (the sweat level when linked to RealSweat) decides how wet it gets. |
 
 {/* SHOT R03: Whole Area OFF / ON */}
@@ -207,12 +209,12 @@ Please check the total for your current selection in the **Runtime Parameter Cos
 | Only Visible to Me | 1 bit if added when used without RealSweatSystem |
 | Wet Clothes Only Visible to Me | 1 bit if added when used with RealSweatSystem |
 
-The recommended menu of a new install is **87 bits** with <ProductName /> alone and **88 bits** together with RealSweatSystem. With every item, including 6 outfit visibility groups, it is 94 bits and 95 bits. VRChat's limit is 256 bits for the whole avatar. If you run short, we recommend using the Parameter Compressor of VRCFury 1.1436.0 or later together with it. If you go over the limit together with other tools, please see [The menu or parameters go over the limit](../troubleshooting.mdx#over-limit).
+The recommended menu of a new install (**All** in the setup window's **In-game menu** card) is **87 bits** with <ProductName /> alone and **88 bits** together with RealSweatSystem. With every item, including 6 outfit visibility groups, it is 94 bits and 95 bits. VRChat's limit is 256 bits for the whole avatar. If you run short, we recommend using the Parameter Compressor of VRCFury 1.1436.0 or later together with it. If you go over the limit together with other tools, please see [The menu or parameters go over the limit](../troubleshooting.mdx#over-limit).
 
 ## When Unity and the game look different
 
 - The Unity preview uses the defaults from your wetness settings. VRChat may reuse menu values saved earlier.
 - When you compare, please match not only the wetness amount but also the link, Whole Area, maximum wet range, Reduce Outfit Differences, wider spread, edge, see-through mode and strength, see-through protection range and strength, appearance, gloss, Fast Dry and hold state.
-- The starting values are 0% for wider spread; 50% for wet appearance, wet gloss, see-through strength and see-through protection range; 75% for edge; 100% for see-through protection strength; and **As Configured** for the see-through mode.
+- The starting values are 0% for wider spread; 50% for wet appearance, wet gloss and see-through protection range; the setup window's **How strongly wet clothes show through** for see-through strength (100% on a new install, 50% on avatars installed with 1.2.1 or earlier); 75% for edge; 100% for see-through protection strength; and **As Configured** for the see-through mode.
 - If you changed the menu layout or language, please press **Apply / Update Runtime Menu** and rebuild. Moving a dial that's already in the menu in game doesn't need a rebuild.
 - There is no menu to turn individual start point spheres on or off in game. You edit start points in Unity.

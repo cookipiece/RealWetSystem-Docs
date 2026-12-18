@@ -1,7 +1,7 @@
 ---
 id: wet-start-points
 title: Wet start points
-description: What the spheres where sweat starts (wet start points) are, how wetness spreads, the two sweat point layouts, how to move them and change their size and spread, and the rules of the automatic layout.
+description: What the spheres where sweat starts (wet start points) are, how wetness spreads, the two sweat point layouts, the leg and arm points and the sole and palm wet shape, how to move them and change their size and spread, and the rules of the automatic layout.
 ---
 
 # Wet start points
@@ -15,8 +15,8 @@ description: What the spheres where sweat starts (wet start points) are, how wet
 | Wet start mode | Start points |
 | --- | --- |
 | **From Sweat Spots (Recommended)** | Used. Clothes get wet from around the spheres. |
-| **Both** | Used. Wetness starts at the spheres and spreads along the areas that touch the body. |
-| **From Where It Touches the Body** | Not used. Moving the spheres doesn't change where clothes get wet. |
+| **Both** | Used. Wetness starts at the spheres and spreads along the parts close to the skin. |
+| **From Parts Close to the Skin** | Not used. Moving the spheres doesn't change where clothes get wet. |
 
 Start points are also not used while the in-game **Whole Area** is on. The whole garment gets wet evenly.
 
@@ -55,6 +55,7 @@ There are two layouts for placing the sweat points (wet start points). A new ins
 On a new install, <ProductName /> places start points fitted to this avatar's body.
 
 - They go in places such as the back of the neck, the back (upper, middle and lower), the chest, cleavage and underbust, the armpits, the inner upper arms, the inner elbows, the belly, the groin, the buttocks, the (inner) thighs, the backs of the knees and calves, and the feet.
+- The [leg and arm points](#limbs) are placed too. If the experimental [sole and palm wet shape](#sole-palm) is on, its small points are placed as well.
 - The bones decide the body part and direction, and RealWet finds the skin surface of the registered body meshes to place each sphere. It is normal for a sphere to sit slightly inside the skin. That keeps the sphere's range touching the skin.
 - The chest, armpits, inner upper arms, inner elbows, inner thighs, groin and backs of the knees are located from the body mesh's **bone weights**. For example, the lower edge of the breast bone weights is taken as the underbust crease, and the lowest point where the upper arm and torso weights mix is taken as the armpit.
 - On a **flat chest** without breast bones (such as a male body), the sphere goes on the lower line of the pectoral muscles. That line sits 10% of the torso height below the nipple line (70% of the torso), so it never passes the nipple height.
@@ -67,6 +68,32 @@ On a new install, <ProductName /> places start points fitted to this avatar's bo
 - Bones such as fingers or a jaw scaled to 0 to hide them don't block the layout. If the bone a sphere would attach to, or its parent, has a scale of 0, RealWet names that bone and does not create that sphere.
 
 {/* SHOT S05: flat-chest avatar, start points under the pectoral line */}
+
+## Leg and arm points {/* #limbs */}
+
+Soft wet start points let leg and arm cloth get wet along the back of the leg and where the knees and elbows touch the floor.
+
+- They go on the backs of the thighs and calves, the inner thighs and arms, the fronts of the knees and the points of the elbows. The editor list shows them as **Left Upper Back of Thigh**, **Left Calf Line**, **Left Front of Knee**, **Left Point of Elbow** and so on.
+- A new install includes them.
+- On an avatar that is already installed and whose wet start mode is **From Sweat Spots (Recommended)** or **Both**, they are added once when you press **Update** in the setup window. The result says **Added N leg and arm wet start points.** Points you deleted yourself are not added again.
+- If there would be more than 128 wet start points, they are not added and you are told why. The existing points don't change.
+
+## Sole and palm wet shape {/* #sole-palm */}
+
+This is an **Experimental** feature. It is off by default, and the shape may not fit some avatars or outfits. If it looks wrong, uncheck card 6 in the setup window and update.
+
+On an avatar whose foot shape for heels is set by turning on shape keys by hand in the scene, the sole wet shape can differ from a flat foot (for example, with two heel keys on, only the toes and the ball of the foot get wet; on some stockings the whole sole gets evenly wet). If it looks wrong, turn the checkbox off.
+
+The soles of socks and stockings get wet in the shape a standing foot presses on the floor, and the palms of gloves in the shape of a hand against a wall. Soles get wet first at the heel, the ball and the toes; palms at the fingertips and the palm.
+
+- For this, small wet start points go on the heels, the outer sides of the soles, the balls of the feet, the toe tips, the fingertips and the palms. The editor list shows them as **Left Heel**, **Left Ball of Foot**, **Left Toe Tip 1**, **Left Fingertip 1**, **Left Palm Top** and so on.
+- To turn it on, check the box in the setup window's [6. Sole and palm wet shape](../tutorial.mdx#sole-palm) and press **Install** or **Update**. A new install, and an avatar that doesn't have them yet, starts with it off. To turn it off, uncheck the box and update.
+- The sole shape is measured with the foot standing flat, whatever the avatar wears at upload. On avatars with high heels, heel shape keys that Modular Avatar turns on are set back to flat for the measurement. Shape keys you turned on by hand in the scene are measured as they are set (see the note above).
+- Shoes don't get wet in the sole wet shape.
+- Feet that don't stand on a heel and a ball, such as animal feet or hooves, don't get points placed wrongly up the leg. A foot without separate toes gets one point where it touches the ground.
+- A sole or palm wet start point you changed stays a point, so that hand or foot gets wet from points instead of the wet shape. A hand or foot whose shape can't be measured also uses points. In both cases the NDMF results window tells you.
+- Only outfits whose wet shape can't be baked (texture budget) or whose shape calculation fails get wet from the start points as before. The upload doesn't stop.
+- To add or remake them later, choose **Add sole, hand, leg and arm wet start points** (or **Remake sole, hand, leg and arm wet start points** when they exist) in the editor's **Preset ▼**. The other points stay, and Ctrl+Z undoes it.
 
 ## Open the editor {/* #editor */}
 
@@ -93,10 +120,10 @@ The properties on the right are split into **Range / strength**, **Spread / patt
 | --- | --- | --- |
 | **Use this wet start** | When off, this sphere doesn't wet the clothes. The sphere stays. | — |
 | **Ball size (radius cm)** | The size of the start area. Clothes inside the sphere get wet first. | 0.5–15 cm |
-| **Distance beyond start area (cm)** | How far wetness can spread beyond the start area. Widen it and clothes get wet farther out. | 0.5 cm–2 m |
+| **Distance beyond start area (cm)** | How far wetness can spread beyond the start area. Widen it and clothes get wet farther out. Small spheres can wet farther than this distance, up to twice, because wetness always spreads at a minimum pace. | 0.5 cm–2 m |
 | **Center concentration (%)** | Raise it and the area near the sphere gets wetter while the outside gets lighter. The outer limit of the influence stays the same. | 0–100% |
 | **Wetness strength (%)** | The strength of the wetness coming from this sphere. 100% is the default. | 0–200% |
-| **Starts at sweat (%)** | This sphere starts wetting only when sweat goes above this value. At 0%, it wets from the start. | 0–90% |
+| **Starts at sweat (%)** | This sphere starts wetting only when sweat goes above this value. At 0%, it wets from the start. An earlier wet spot nearby on the same garment can spread here sooner. | 0–90% |
 
 ### Spread / pattern
 
@@ -104,7 +131,7 @@ The properties on the right are split into **Range / strength**, **Spread / patt
 | --- | --- | --- |
 | **Horizontal spread** / **Vertical spread** | Multipliers for how far wetness spreads horizontally and vertically, relative to the avatar. They don't change the sphere size. Example: to make armpit wetness spread a long way down the side, raise vertical. | 0.25–2× |
 | **Spread rotation (degrees)** | Rotates the direction of the horizontal and vertical spread around the avatar's forward axis. Use it to make wetness spread at a slant. | -180 to 180 degrees |
-| **Spread progress (slow / fast)** | How fast this sphere's wetness spreads at the same sweat level. | 0.25–2× |
+| **Spread progress (slow / fast)** | How fast this sphere's wetness spreads at the same sweat level. **Slow** has an effect on large spheres only: wetness always spreads at a minimum pace. | 0.25–2× |
 | **Outer spread irregularity (%)** | Makes the spreading edge blotchy. 0% is smooth. | 0–100% |
 | **Irregular pattern size (cm)** | The size of one blotch. | 2–30 cm |
 
@@ -179,7 +206,7 @@ Adding, duplicating and deleting can all be undone with Ctrl+Z.
 | Keep just one area dry | Turn off **Use this wet start** on that sphere. It isn't deleted, so you can turn it on again later. |
 | Loose clothes barely get wet | Rather than enlarging the sphere, try switching that part's **Fit Preset** to **Tight**. Water then reaches fabric that sits far from the body. |
 | Edit left and right together | Turn on **Symmetry** and edit one side only. |
-| You moved a sphere but nothing changed | Check whether the wet start mode is **From Where It Touches the Body**, and whether the in-game **Whole Area** is on. |
+| You moved a sphere but nothing changed | Check whether the wet start mode is **From Parts Close to the Skin**, and whether the in-game **Whole Area** is on. |
 
 {/* SHOT R11: armpit point default vs enlarged / moved */}
 

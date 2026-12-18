@@ -59,6 +59,7 @@ The extra 31.9 MiB uncompressed breaks down like this:
 | Rebuilding with the same settings | Much shorter. RealWet reuses the shader cache from the first build, so almost all wet-shader compilation is skipped. |
 | After updating a shader (Poiyomi or lilToon) or <ProductName /> | Only the changed shaders are prepared again. The first time can take a long while again. |
 | The first upload after updating to <ProductName /> 1.0.3 | The wet shaders are compiled again once. On an avatar with many outfits it can take about 20 minutes. The first preview can also take a little longer than usual; from the second time on it is back to normal. |
+| The first preview and the first upload after updating to <ProductName /> 1.3.0 | Much longer than usual, because the wet shaders are built once more and where each outfit gets wet is calculated once more. From the second time on it is back to normal. |
 | After changing where clothes get wet, the regions, or the shape of an outfit | Only the changed outfits are calculated again. |
 
 The first build takes longer when your PC is busy, for example while streaming or recording. It's best to do the first build ahead of time, while your PC is idle.

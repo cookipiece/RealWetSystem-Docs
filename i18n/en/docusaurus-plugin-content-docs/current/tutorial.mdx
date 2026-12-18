@@ -67,7 +67,10 @@ At the top of the window are the **Install** / **Uninstall** tabs and the **Avat
 
 ## 3. Setup window options {/* #setup-options */}
 
-From the top, the Install tab has four cards, **1. Body meshes**, **2. How far should it get wet?**, **3. Where should wetness start?** and **4. How new outfits look when wet**. The **Install** button sits right below them. The folded **Linking & in-game menu** and **Advanced settings** sections are below the button. This is the same order as in the RealSweatSystem and RealRainSystem setup windows.
+From the top, the Install tab has numbered cards: **1. Body meshes**, **2. How far should it get wet?**, **3. Where should wetness start?**, **4. How new outfits look when wet**, **5. See-through protection**, **6. Sole and palm wet shape**, **7. In-game menu**, **8. How strongly wet clothes show through** and **9. Body hidden by MA**. From card 2 on, you mostly choose by pressing picture cards. The folded **Linking & in-game menu** and **Advanced settings** sections are below the cards, and the **Install** button is always visible at the bottom of the window. This is the same order as in the RealSweatSystem and RealRainSystem setup windows.
+
+- On an avatar that is already installed, the number of cards can differ. Card 6 does not appear on an avatar that can't take sole and hand wet start points (for example, one whose wet start mode is **From Parts Close to the Skin**), and an avatar that still has chest or groin protection in the earlier recommended shape gets an extra **Chest see-through protection shape** or **Groin see-through protection shape** card. The cards after it are then numbered one higher or lower.
+- Rest the pointer on a card or an option's name to see a short explanation.
 
 {/* SHOT U03: Setup window, new install, defaults */}
 [![The whole Setup window](/img/guide/U03-en.png)](/img/guide/U03-en.png)
@@ -103,30 +106,29 @@ Sets the **skin meshes** and the **breast bones** used to calculate wetness. The
 
 | Option | Meaning | Default |
 | --- | --- | --- |
-| **Maximum Wet Range (%)** | Sets how far clothes get wet when sweat (the wetness amount) is at 100%. When **Reduce Outfit Differences** is on, roughly this share of the area water can reach gets wet. At 40%, that is roughly 40% of the reachable area. | **40%** |
-| **Reduce Outfit Differences** | Makes the wet area of tight clothes and loose clothes similar. It slows down clothes that get wet fast and speeds up clothes that get wet slowly. | **On** |
-| **Add Chest & Groin See-Through Protection Regions** | Adds 4 recommended protection regions fitted to this avatar's body (chest left and right, groin front and back) and the in-game **Private Area Protection** toggle (+1 bit). Protection regions get wet just the same; they block only the see-through. | **Checked** |
+| **Maximum Wet Range (%)** | Sets how far clothes get wet when sweat (the wetness amount) is at 100%. When **Reduce Outfit Differences** is on, roughly this share of the area water can reach gets wet. At 40%, that is roughly 40% of the reachable area. It is a guide, not an exact share. | **40%** |
+| Picture cards **40 % (default)** / **100 %** | Pressing one sets the value above to 40% or 100%. **40 % (default)** gets wet mostly where you sweat, and **100 %** as far as the sweat reaches. | **40 % (default)** |
+| **Reduce Outfit Differences** | Brings tight and loose outfits closer in how much of them gets wet. It slows down clothes that get wet fast and speeds up clothes that get wet slowly. They don't become identical. | **On** |
 
 - Even at 100%, areas that sweat doesn't reach stay dry. That's why this value is not a share of the whole clothing area.
 - Levels such as **Narrow**, **Standard**, **Wide** and **Maximum** are chosen after installing, in **RealWet > Wetness Settings > Wetness Preset**.
-- If you turn off **Add Chest & Groin See-Through Protection Regions**, neither the protection regions nor the in-game toggle are added. Synced parameters drop by 1 bit and the shaders get a little lighter. If you wear see-through clothes, we recommend keeping it on. For details, see [See-through protection](./usage/see-through-protection.mdx).
-- When you update an avatar that is already installed, **Turn Sensitive-Area See-Through Protection On from the Start** appears here instead. When it is checked, protection starts on in game. Updating does not create or change protection regions.
-- Rest the pointer on an option's name to see a short explanation.
+- Chest and groin see-through protection is set in [3.5 See-through protection](#protection-card).
 
 ### 3.3 Where should wetness start? {/* #start-mode */}
 
-Press one of the three large buttons, each with a description.
+Press one of the three picture cards.
 
 {/* SHOT U06: card 3. Where should wetness start? */}
 [![Card 3, where wetness starts](/img/guide/U06-en.png)](/img/guide/U06-en.png)
 
 | Option | What you see | Choose it when |
 | --- | --- | --- |
-| **From Sweat Spots (Recommended)** | Wetness spreads out from sweat points (wet start points) such as the armpits, chest and back. | You are installing for the first time, or you want a sweat-soaked look |
-| **From Where It Touches the Body** | The parts of the clothes that sit against the skin get wet first. | You want to bring out how tight clothes cling to the body |
-| **Both** | Wetness starts at the sweat points and spreads along the areas that touch the body. | You want to combine both methods |
+| **From Sweat Spots (Recommended)** | Gets wet starting from the set points: the sweat points (wet start points) such as the armpits, chest and back. | You are installing for the first time, or you want a sweat-soaked look |
+| **From Parts Close to the Skin** | Gets wet first where the clothing touches or sits close to the skin. | You want to bring out how tight clothes cling to the body |
+| **Both (Sweat Spots and Close to the Skin)** | Starts from the set points and spreads along the parts close to the skin. | You want to combine both methods |
 
 - The new install default is **From Sweat Spots (Recommended)**.
+- **From Parts Close to the Skin** is the mode called **From Where It Touches the Body** up to 1.2.1. It wets the same way.
 - The breast bones are not chosen on this card. They are in the **1. Body meshes** card; see [3.1 Body meshes](#body).
 - To make the whole garment wet evenly, as if in the rain, don't choose it here: turn on **Whole Area** in the in-game menu. See [Whole Area](./usage/in-game-menu.mdx#whole-area).
 - You can move the start points after installing, in [Wet start points](./usage/wet-start-points.mdx).
@@ -149,16 +151,116 @@ Sets how the outfits you add from now on get wet. Outfits you already registered
 
 | Option | Choices | Default |
 | --- | --- | --- |
-| **See-through when wet** | **No See-Through (All)**: No part shows through; only the color and gloss change.<br />**See-Through (All)**: Every part shows through naturally when wet.<br />**Outerwear Only (Not Underwear) (Recommended)**: Clothes worn underneath and clothes that are hard to judge don't show through; only clothes that are clearly worn on the outside do. | **Outerwear Only (Not Underwear) (Recommended)** |
+| **See-through when wet** | Press one of the three picture cards.<br />**Outerwear Only (Not Underwear) (Recommended)**: Only clothes worn on the outside show through. Clothes worn underneath and clothes that are hard to judge don't show through; only clothes that are clearly worn on the outside do.<br />**See-Through (All)**: Shows through when wet. Every part shows through naturally when wet.<br />**No See-Through (All)**: Only the color and gloss change. No part shows through.<br />You can also choose in the **See-through when wet** list below the cards. | **Outerwear Only (Not Underwear) (Recommended)** |
 | **Fabric · strength** | Press **Change** to open the fields for choosing the fabric type and the wet look strength. The fabrics are **Cotton · Knit · Denim (Recommended)**, **Polyester · Satin · Swimwear**, **Latex · Vinyl · Enamel** and **In Between**. The strengths are **Subtle Appearance**, **Standard Appearance** and **Strong Appearance**. | **Cotton · Knit · Denim (Recommended)**, **Standard Appearance** |
 
 - Hair and parts worn on the head, such as hats and glasses, are never made see-through automatically, whatever you choose. To make one see-through, please choose it on that part yourself.
 - **No See-Through** turns off only the see-through that <ProductName /> adds. It does not fill the holes in lace that was transparent to begin with.
 - [Wetness settings](./usage/wet-settings.mdx#look) explains the differences between fabrics and strengths, with pictures.
 
-### 3.5 Linking & in-game menu {/* #menu-options */}
+### 3.5 See-through protection {/* #protection-card */}
 
-The folded **Linking & in-game menu** section sits below the **Install** button. Press it to open it. Here you choose the items to put in the VRChat menu. In a new install, the recommended set is already checked, so you don't need to change anything. If you change something, please do it before you press **Install**.
+Choose whether chest and groin see-through protection starts on in game.
+
+| Choice | Meaning |
+| --- | --- |
+| **Protection on (default)** | Chest and groin get wet without showing through. |
+| **Protection off** | Starts off; the in-game menu turns it on. Choosing this card puts the in-game **Private Area Protection** switch in the menu. |
+
+- On a new install, either card adds 4 recommended protection regions fitted to this avatar's body (chest left and right, groin front and back) and the in-game **Private Area Protection** toggle (+1 bit). Protection regions get wet just the same; they block only the see-through.
+- Only on a new install, the box **Add no protection regions (lighter)** sits below the cards. When it is checked, neither the protection regions nor the in-game toggle are added. Synced parameters drop by 1 bit and the shaders get a little lighter. If you wear see-through clothes, we recommend leaving it unchecked.
+- On an avatar that is already installed, the line **This choice changes only how protection starts; it never adds or removes protection regions.** appears below the cards.
+- For details, see [See-through protection](./usage/see-through-protection.mdx).
+
+### 3.6 Sole and palm wet shape {/* #sole-palm */}
+
+Choose whether the soles and palms of socks, stockings, gloves and similar clothes get wet in the shape the foot and hand press. It is an experimental feature, marked **Experimental** beside the card's title, and is off by default. Below the box the card says: **This is an experimental feature. The shape may not fit some avatars or outfits. If it looks wrong, turn this off.**
+
+| Picture card | Meaning |
+| --- | --- |
+| **Soles** | From where they touch the floor. |
+| **Hands** | From where they touch a wall. |
+
+- The box below the cards, **Wet soles and palms in the shape the foot and hand press**, decides it. Pressing a picture card toggles the box too. On a new install, and on an installed avatar that doesn't have them yet, the box starts unchecked. To use it, check it and then press **Install** or **Update**. On an avatar that has them, the box starts checked.
+- When it is checked, wet start points are added to the soles and hands. You can delete them later in **Edit wet / protection regions**.
+- A line below the box tells you the current state or what updating will do. Installing or updating with the box unchecked records that you declined them, and the line says **You can add them later in this card when updating.** On an avatar that has them, unchecking the box and updating removes the sole and palm wet start points; the leg, arm and other points stay. On an avatar that declined them, checking the box and updating adds them.
+- If the same update resets the wet start points or switches to the new layout, the box is still followed.
+- If the avatar has hands without separate fingers or feet without separate toes, a new install shows one more box, **Add points to those parts too**. The other wet start points are added either way, and you can add these later.
+- For the wet shape and what it covers, see [Sole and palm wet shape](./usage/wet-start-points.mdx#sole-palm).
+
+### 3.7 Chest see-through protection shape {/* #chest-shape */}
+
+This card appears only when you update an avatar that still has chest protection in the earlier recommended shape. It never appears on a new install. At the top of the card it says: **The recommended shape of the chest see-through protection has changed. The new shape hides the middle completely and fades towards the outside, so it looks natural.**
+
+| Choice | Meaning |
+| --- | --- |
+| **Keep the current one** (chosen at first) | The saved shape stays as it is. |
+| **Switch to the new recommended shape** | The position stays; only the size changes. |
+
+- The chosen card is applied when you press **Update**. After switching, check **Sensitive-Area Protection** again before uploading.
+- If you keep the current shape, you can still switch later: **Reset size** for a chest protection region in **Edit wet / protection regions** gives the new shape.
+- The choice is not remembered. While chest protection in the earlier shape remains, the card appears with **Keep the current one** chosen each time you update.
+
+### 3.8 Groin see-through protection shape {/* #groin-shape */}
+
+This card appears only when you update an avatar that still has groin protection in the earlier recommended shape. It never appears on a new install. At the top of the card it says: **The recommended shape of the groin see-through protection has changed. The new shape hides a smaller middle completely and fades out over a wider edge, so it looks natural.**
+
+| Choice | Meaning |
+| --- | --- |
+| **Keep the current one** (chosen at first) | The saved shape stays as it is. |
+| **Switch to the new recommended shape** | The position stays; only the size changes. |
+
+- The chosen card is applied when you press **Update**. After switching, check **Sensitive-Area Protection** again before uploading.
+- If you keep the current shape, you can still switch later: **Reset size** for a groin protection region in **Edit wet / protection regions** gives the new shape.
+- Groin protection kept as it is also fades out over a wider, softer outer edge. Its size stays.
+- As with the chest shape card, the choice is not remembered. While groin protection in the earlier shape remains, the card appears with **Keep the current one** chosen each time you update.
+
+### 3.9 In-game menu {/* #menu-card */}
+
+Choose with cards what goes into the VRChat **Wet** menu. Each card shows the items it includes and the synced bits, and items it leaves out are marked **(left out)** and greyed.
+
+| Choice | Meaning |
+| --- | --- |
+| **All (default)** | Every adjustment dial. This is the recommended set. |
+| **Simple** | Only the ones used often. It leaves out the **Wet Appearance (Default 50%)**, **Wet Gloss (Default 50%)**, **Spread Wetness Wider (Advanced)**, **Wet Edge: Sharp to Soft**, **See-Through Strength**, **See-Through Protection Range (50% = Standard)** and **See-Through Protection Strength (100% = Full Block)** dials, **Soften Wet Shadows** and **Wet Clothes Only Visible to Me**. |
+| **Keep your own selection** / **Your own selection** | As ticked under **Linking & in-game menu** below. It appears when you update an avatar whose menu you chose yourself, or when you change the boxes below yourself. |
+
+- A left-out control stays at its set value. You can add it later in **RealWet > In-Game Menu**.
+- On an avatar that is already installed, its saved choice is shown, and Update changes it only when you pick a card.
+- **Reduce Outfit Differences (menu toggle)** stays as it is whichever card you pick.
+
+### 3.10 How strongly wet clothes show through {/* #see-through-card */}
+
+Choose where the in-game **See-Through Strength** starts.
+
+| Choice | Meaning | Start of **See-Through Strength** |
+| --- | --- | --- |
+| **Subtle** | Mostly color and gloss, showing through slightly. | 50% |
+| **Clear (default)** | Skin shows clearly where it is wet. | 100% |
+
+- A new install starts with **Clear**. Up to 1.2.1, installs started at 50% (what is now **Subtle**).
+- On an avatar that is already installed, its saved choice is shown. Avatars installed with 1.2.1 or earlier keep 50%, and Update changes it only when you pick a card.
+- Without the **See-Through Strength** dial in the in-game menu, this look stays. With the dial, you can change it in game.
+- On avatars that start with **Clear**, the dial is named **See-Through Strength (Default 100%)**. Otherwise it is **See-Through Strength (Default 50%)**.
+- Chest and groin protection (card 5) is separate.
+
+### 3.11 Body hidden by MA {/* #ma-body-card */}
+
+Choose what to do with outfits whose creator hid the body under the clothes with MA Shape Changer. It applies only to such outfits.
+
+| Choice | Meaning |
+| --- | --- |
+| **As the outfit sets it** | Skin the outfit hides stays hidden. |
+| **Show the body again (default)** | Skin shows where the clothes turn see-through. |
+
+- A new install starts with **Show the body again**. Up to 1.2.1, installs started with it off (what is now **As the outfit sets it**).
+- With **Show the body again**, skin can show outside the outfit even when dry.
+- On an avatar that is already installed, its saved choice is shown, and a picked card is applied to every outfit when you press **Update**. If outfits differ, a line such as **Now on for 2 of 4 outfits.** appears.
+- To change one outfit only, see [Showing a body hidden with MA again](./advanced.mdx#ma-hidden-body).
+
+### 3.12 Linking & in-game menu {/* #menu-options */}
+
+The folded **Linking & in-game menu** section sits below the cards. Press it to open it. Here you choose the items to put in the VRChat menu one by one. They are already checked as the card you chose in [3.9 In-game menu](#menu-card), so you don't need to change anything. If you change the boxes here, the in-game menu card shows **Your own selection**. If you change something, please do it before you press **Install**.
 
 {/* SHOT U08: Linking & in-game menu expanded */}
 [![Integrations and in-game menu](/img/guide/U08-en.png)](/img/guide/U08-en.png)
@@ -198,7 +300,7 @@ The grey line at the top (for example, **[9 bit] Show Clothing Wetness · Wetnes
 | **Maximum Wet Range (%)** | A dial that changes the range from 3.2 above in game. | Checked | 8 bits |
 | **Wet Appearance (Default 50%)** | A dial that changes the strength of the wet color, saturation and see-through. | Checked | 8 bits |
 | **Wet Gloss (Default 50%)** | A dial that changes only the gloss <ProductName /> adds. | Checked | 8 bits |
-| **See-Through Strength (Default 50%)** | A dial that changes only the see-through caused by wetness. | Checked | 8 bits |
+| **See-Through Strength (Default 100%)** | A dial that changes only the see-through caused by wetness. If you choose **Subtle** in [3.10 How strongly wet clothes show through](#see-through-card), it is named **See-Through Strength (Default 50%)**. | Checked | 8 bits |
 | **Wet See-Through Mode** | A menu for choosing **As Configured** / **Force See-Through When Wet** / **No See-Through**. | Checked | 8 bits |
 | **Wet Edge: Sharp to Soft** | A dial that changes the edge between dry and wet areas. | Checked | 8 bits |
 | **Soften Wet Shadows** | A toggle that turns on and off the feature that reduces dark shading behind see-through clothes. | Checked | 1 bit |
@@ -210,33 +312,33 @@ The grey line at the top (for example, **[9 bit] Show Clothing Wetness · Wetnes
 - The **Wet** menu goes into the avatar's main menu, separate from the RealSweatSystem menu. After installing, you can change its location in the **MA Menu Installer** on the `RealWet` object.
 - You can also change the menu layout after installing, in **RealWet > In-Game Menu**. [In-game menu](./usage/in-game-menu.mdx) explains what each button does.
 
-### 3.6 Advanced settings {/* #advanced-options */}
+### 3.13 Advanced settings {/* #advanced-options */}
 
 The folded **Advanced settings** section sits below **Linking & in-game menu**. Press it to open it. Usually you don't need to change anything here.
 
 {/* SHOT U09: Advanced settings expanded */}
 [![Advanced settings and the summary before install](/img/guide/U09-en.png)](/img/guide/U09-en.png)
 
-*<small>The project in this picture has neither PCSS4VRC nor lilSSRT, so the **Experimental** card is not shown.</small>*
+*<small>The project in this picture has no PCSS4VRC, lilSSRT or lilMCR, so the **Experimental** card is not shown.</small>*
 
 | Option | Meaning | Default |
 | --- | --- | --- |
 | **Write Defaults** | The Write Defaults of the animations <ProductName /> creates. **Auto** reads the avatar's FX and matches it. Choose ON/OFF yourself only when the avatar creator asks for a specific value. | **Auto** |
 | **Automatically Detect New Clothing (Recommended)** | Finds and registers outfits you add to the avatar after installing. Outfits the avatar already wears at install time are chosen in the outfit chooser window. | **On** |
 | **Natural Depth & Shadow Transition for Transparent Wet Fabric (Recommended)** | Leaves less dark, SSAO-like shading on the body behind clothes that are wet and see-through. It uses no synced parameters. | **On** |
-| **Experimental** | Appears only when PCSS4VRC (lilToon) or lilSSRT is on this PC. It makes outfits that use those shaders get wet too. See [Advanced features](./advanced.mdx#experimental). | **Off** |
+| **Experimental** | Appears only when PCSS4VRC (lilToon), lilSSRT or lilMCR is on this PC. It makes outfits that use those shaders get wet too. See [Advanced features](./advanced.mdx#experimental). | **Off** |
 | **Before you install** | Gathers and shows your current choices (body, maximum wet range, wet start, see-through for new outfits, fabric and strength). In a project with RealRainSystem, it also shows the RealRain lines. | — |
 
-### 3.7 Other avatar tools {/* #other-tools */}
+### 3.14 Other avatar tools {/* #other-tools */}
 
-If the avatar has settings from another tool that could remove the wetness, an **Other avatar tools** card appears between the four cards and the **Install** button. If there is nothing to report, this card doesn't appear.
+If the avatar has settings from another tool that could remove the wetness, an **Other avatar tools** card appears between the last card and the folded **Linking & in-game menu** section. If there is nothing to report, this card doesn't appear.
 
 - For example, if a d4rk Avatar Optimizer setting that rewrites shaders is on, a short notice and a **Show d4rk Settings** button appear. The button only selects and shows the d4rk component; it doesn't change any settings.
 - For details, see [Compatibility](./compatibility.mdx#optimizers).
 
-### 3.8 Install
+### 3.15 Install
 
-Press **Install** below the four cards. While it installs, a progress bar shows the current step (for example, **Placing the chest & groin see-through protection regions**). When the **Installation Complete** message appears, press **OK**.
+Press **Install** at the bottom of the window. While it installs, a progress bar shows the current step (for example, **Placing the chest & groin see-through protection regions**). When the **Installation Complete** message appears, press **OK**.
 
 {/* SHOT U12: Installation Complete dialog */}
 [![Installation Complete dialog](/img/guide/U12-en.png)](/img/guide/U12-en.png)
@@ -244,7 +346,7 @@ Press **Install** below the four cards. While it installs, a progress bar shows 
 - On a large avatar, placing the protection regions can take a few seconds. The progress bar has no Cancel button, so that no half-finished installation is left behind.
 - Installing creates a `RealWet` object under the avatar. This object holds the settings for the whole avatar.
 - The first install, uninstalling and creating the in-game menu cannot be undone with Ctrl+Z. Settings you change after installing can be undone with Ctrl+Z.
-- If PCSS4VRC (lilToon) or lilSSRT is on this PC, the first install asks once whether to turn on the experimental feature. If you're not sure, you can choose **Don't Use**. You can change it later in **Advanced settings > Experimental**.
+- If PCSS4VRC (lilToon), lilSSRT or lilMCR is on this PC, the first install asks once whether to turn on the experimental feature. If you're not sure, you can choose **Don't Use**. You can change it later in **Advanced settings > Experimental**.
 
 ## 4. Choose the outfits that should get wet {/* #outfit-chooser */}
 
@@ -342,7 +444,7 @@ The button order is the same as in RealSweatSystem's **Sweat** menu. **Show Clot
 | **Maximum Wet Range (%)** | Sets how far the clothes get wet. It starts at the value from the setup window. | 40% |
 | **Wet Appearance (Default 50%)** | The strength of the wet color, saturation and see-through. 50% is the look you set in Unity. | 50% |
 | **Wet Gloss (Default 50%)** | Changes only the gloss <ProductName /> adds. 0% adds no gloss, and 100% doubles it. | 50% |
-| **See-Through Strength (Default 50%)** | Changes only the see-through caused by wetness. 0% means no see-through, and 100% makes it show through strongly on purpose. | 50% |
+| **See-Through Strength (Default 100%)** | Changes only the see-through caused by wetness. 0% means no see-through, 50% is the see-through set in Unity, and 100% shows through more strongly than that. On avatars where **Subtle** was chosen in the setup window, it is named **See-Through Strength (Default 50%)**. | 100% (50% on avatars installed with 1.2.1 or earlier and with **Subtle**) |
 | **Wet See-Through Mode** | Choose from **As Configured**, **Force See-Through When Wet** and **No See-Through**. | As Configured |
 | **Wet Edge: Sharp to Soft** | The edge between dry and wet areas. 0% makes it sharp, and 100% makes it wide and soft. | 75% |
 | **Soften Wet Shadows** | Reduces dark shading behind see-through clothes. | On |

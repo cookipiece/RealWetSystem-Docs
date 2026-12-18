@@ -30,7 +30,7 @@ Thin clothes show through when wet. **See-Through Protection** is a feature that
 
 ## The 4 recommended protection regions {/* #recommended */}
 
-On a new install, if **Add Chest & Groin See-Through Protection Regions** is checked in the setup window (the default), <ProductName /> creates the following 4 regions, fitted to this avatar's body.
+On a new install, unless **Add no protection regions (lighter)** is checked in the setup window's **5. See-through protection** card (the default), <ProductName /> creates the following 4 regions, fitted to this avatar's body.
 
 | Name | What it covers |
 | --- | --- |
@@ -39,7 +39,7 @@ On a new install, if **Add Chest & Groin See-Through Protection Regions** is che
 
 {/* SHOT S04: Scene, recommended capsules, side view */}
 
-- All of them are **small capsules** facing the front of the avatar. Seen from the front, each is a round area. The inside is fully blocked, and the edge fades out softly and naturally with blotches, like a wet edge, regardless of clothing folds. The chest regions fade out wide, and the groin regions a little narrower.
+- All of them are **small capsules** facing the front of the avatar. Seen from the front, each is a round area. The inside is fully blocked, and the edge fades out softly and naturally with blotches, like a wet edge, regardless of clothing folds. On both the chest and the groin, the fully blocked middle is small and the outer edge fades out slowly over a wide band.
 - The chest capsules reach deep front to back, so they cover loose tops too. The front groin capsule reaches the outermost clothes worn in front of the groin (such as a skirt).
 - They are deliberately small. To block a wider area on very see-through clothes, please raise the in-game **See-Through Protection Range** or make them bigger in the editor.
 
@@ -132,7 +132,7 @@ Open **Duplicate / delete / reset** to find the reset buttons.
 
 **Private Area Protection On from the Start in Game** in **RealWet > Wetness Settings > Private Area Protection** decides whether protection is on when the avatar loads.
 
-- It is on in a new install.
+- It is on in a new install. The **Protection on (default)** / **Protection off** cards of the setup window's **5. See-through protection** set this value.
 - The in-game **Private Area Protection** switch does not save your choice. Every time the avatar loads, it starts at this value.
 - If the in-game menu has no switch, protection stays at this value.
 - This setting never creates or deletes protection regions. The Unity preview follows the same value.
@@ -140,7 +140,7 @@ Open **Duplicate / delete / reset** to find the reset buttons.
 
 ## In-game dials: range and strength {/* #dials */}
 
-New installs and the recommended set include the **Wet > See-Through Protection** page. The page has the **Private Area Protection** switch and two dials.
+New installs and the recommended set (**All** in the setup window's **In-game menu** card) include the **Wet > See-Through Protection** page. With **Simple**, the two dials are left out and the **Private Area Protection** switch goes on the main page. The page has the **Private Area Protection** switch and two dials.
 
 {/* SHOT M03: See-Through Protection page */}
 [![The See-Through Protection page](/img/guide/M03-en.png)](/img/guide/M03-en.png)
@@ -162,6 +162,7 @@ Changes **how wide** an area protection blocks.
 
 - Values in between blend smoothly.
 - A region with **Soft edge** at 0 doesn't get wider even at 100%.
+- At an in-game **See-Through Strength** of 50% or less, the edge of a protected area is covered the same way as in 1.2.1. Above 50%, the edge shows through less than in 1.2.1, so the protected area looks a little wider. Nowhere is covered less than in 1.2.1. New installs start at **See-Through Strength** 100%, so they start with this edge. To get closer to the earlier width, lower **See-Through Protection Range** a little.
 
 ### See-Through Protection Strength (100% = Full Block) {/* #strength-dial */}
 
@@ -186,13 +187,16 @@ Changes **how strongly** protection blocks.
 - When the **Private Area Protection** switch is off, nothing is protected, whatever the dial values.
 - Both dials are saved and synced, and each uses 8 bits.
 - Avatars without the dials, and the default values (range 50%, strength 100%), block exactly the protection regions you placed. The inside of a region is fully blocked, and its edge fades out softly. The Unity preview uses these defaults too.
-- On avatars with neither protection regions nor the switch (installed with **Add Chest & Groin See-Through Protection Regions** turned off in the setup window), the dials are not created.
+- On avatars with neither protection regions nor the switch (installed with **Add no protection regions (lighter)** checked in the setup window), the dials are not created.
 - If an avatar you already installed has no dials, please turn on the two items in **RealWet > In-Game Menu**, press **Apply / Update Runtime Menu**, then build again.
 
 ## Protection regions after an update {/* #after-update */}
 
 - Updating **keeps the position, size and shape of saved protection regions**. Values you changed yourself stay too.
 - To use the new version's recommended shape (small capsules facing forward), please select the recommended regions one at a time and press **Reset size**. To also move them to the new recommended spots, press **Position + size**. With symmetry on, the pair changes together.
+- Avatars whose chest protection is still in the earlier recommended shape choose **Keep the current one** or **Switch to the new recommended shape** in the setup window's [Chest see-through protection shape](../tutorial.mdx#chest-shape) card when updating. Switching changes only the size, not the position. Without a choice nothing changes.
+- Avatars whose groin protection is still in the earlier recommended shape choose the same way in the setup window's [Groin see-through protection shape](../tutorial.mdx#groin-shape) card when updating. The new shape hides a smaller middle completely and fades out over a wider edge. Switching changes only the size, not the position.
+- Groin protection made from the recommendation, saved ones included, fades out over a wider, softer outer edge. Unless you switch, its size stays, and protection regions you made yourself are unchanged.
 - Updating does not create new protection regions. If the in-game switch exists but there are no regions, please see [Recreate missing recommended regions](#add-missing) above.
 - To move the recommended chest protection regions to the new bones after you change the breast bones in the setup window, check **Move the chest start points and chest protection to the new bones** and press **Update**. Only the positions change; sizes and regions you made yourself stay as they are. If you leave it unchecked, the saved positions don't move.
 
@@ -208,5 +212,5 @@ Changes **how strongly** protection blocks.
 - If no protection region is turned on, a yellow warning appears in the same place. Please see [Recreate missing recommended regions](#add-missing) above.
 
 :::note[Clothes can show through more in game]
-If you raise the in-game **See-Through Strength** to 100% or choose **Force See-Through When Wet**, clothes show through more than in the Unity preview. Protection regions still block then, but areas outside them look more see-through. After uploading, please check once in game too.
+If you raise **See-Through Strength** above its starting value in game or choose **Force See-Through When Wet**, clothes show through more than in the Unity preview. Protection regions still block then, but areas outside them look more see-through. After uploading, please check once in game too.
 :::
